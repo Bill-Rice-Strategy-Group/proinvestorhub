@@ -397,6 +397,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'dscr-loans-explained-real-estate-investors',
     'dscr-loans-explained-complete-guide-real-estate-investors-2026',
     'dscr-investor-financing-guide',
+    '1031-exchange-guide-defer-capital-gains-investment-property',
+    '1031-exchange-guide-real-estate-investors',
+    'real-estate-wholesaling-beginners-guide',
+    'how-to-buy-first-rental-property',
+    'building-real-estate-portfolio',
+    'appreciation-vs-cash-flow-strategy',
+    'how-to-find-an-investor-friendly-real-estate-agent-2026',
+    '5-real-estate-investing-strategies-beginners-2026',
   ])
   const postPages: MetadataRoute.Sitemap = (posts ?? [])
     .filter((post) => !REDIRECTED_POST_SLUGS.has(post.slug))
@@ -429,12 +437,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ]
 
-  const guidePageEntries: MetadataRoute.Sitemap = (guidePages ?? []).map((g) => ({
-    url: `${baseUrl}/guides/${g.slug}`,
-    lastModified: g.publishedAt ? new Date(g.publishedAt) : undefined,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }))
+  const REDIRECTED_GUIDE_SLUGS = new Set(['short-term-rental-vs-long-term-rental'])
+  const guidePageEntries: MetadataRoute.Sitemap = (guidePages ?? [])
+    .filter((g) => !REDIRECTED_GUIDE_SLUGS.has(g.slug))
+    .map((g) => ({
+      url: `${baseUrl}/guides/${g.slug}`,
+      lastModified: g.publishedAt ? new Date(g.publishedAt) : undefined,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    }))
 
   return [...staticPages, ...postPages, ...glossaryPages, ...newsletterPages, ...guidePageEntries]
 }
