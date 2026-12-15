@@ -104,6 +104,13 @@ const nextConfig: NextConfig = {
         destination: '/blog/real-estate-investing-beginners-guide-2026',
         permanent: true,
       },
+      // 2026-12 thin-content cleanup: a ~250-word post that the full
+      // self-manage-vs-hire guide already covers.
+      {
+        source: '/blog/when-should-you-hire-a-property-manager-guide-for-real-estate-investors',
+        destination: '/blog/self-managing-rental-properties-vs-hiring-property-manager',
+        permanent: true,
+      },
     ]
   },
 }
