@@ -111,6 +111,13 @@ const nextConfig: NextConfig = {
         destination: '/blog/self-managing-rental-properties-vs-hiring-property-manager',
         permanent: true,
       },
+      // 2026-12 thin-content cleanup: the financial-advisor post was folded
+      // into the expanded real estate CPA guide as its team section.
+      {
+        source: '/blog/do-you-need-a-financial-advisor-for-real-estate-investing',
+        destination: '/blog/how-to-find-a-real-estate-cpa-investors-guide-to-tax-professionals',
+        permanent: true,
+      },
     ]
   },
 }
