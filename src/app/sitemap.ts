@@ -405,6 +405,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'appreciation-vs-cash-flow-strategy',
     'how-to-find-an-investor-friendly-real-estate-agent-2026',
     '5-real-estate-investing-strategies-beginners-2026',
+    'when-should-you-hire-a-property-manager-guide-for-real-estate-investors',
   ])
   const postPages: MetadataRoute.Sitemap = (posts ?? [])
     .filter((post) => !REDIRECTED_POST_SLUGS.has(post.slug))
